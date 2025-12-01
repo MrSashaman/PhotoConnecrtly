@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Создать пост</h2>
+<form method="post" enctype="multipart/form-data" class="form-post">
+  <label>
+    Тип поста:
+    <select name="type" id="post-type" onchange="toggleFields()" required>
+      <option value="photo">Фото</option>
+      <option value="text">Текст</option>
+    </select>
+  </label>
+  <div id="photo-fields">
+    <label>Фото:<input type="file" name="photo" accept="image/*"></label>
+    <label>Место съёмки (необязательно):<input type="text" name="location"></label>
+    <label>Время съёмки (необязательно):<input type="text" name="shoot_time" placeholder="2025-05-16 21:00"></label>
+  </div>
+  <div id="text-fields" style="display:none;">
+    <label>Текст поста:<textarea name="text" rows="5"></textarea></label>
+  </div>
+  <button type="submit">Опубликовать</button>
+</form>
+
+<script>
+function toggleFields() {
+  const type = document.getElementById('post-type').value;
+  document.getElementById('photo-fields').style.display = type === 'photo' ? 'block' : 'none';
+  document.getElementById('text-fields').style.display = type === 'text' ? 'block' : 'none';
+}
+window.onload = toggleFields;
+</script>
+{% endblock %}

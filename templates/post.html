@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="post-full">
+  <h2>Пост от {{ user['username'] }}</h2>
+  {% if post['type'] == 'photo' %}
+    <img src="{{ url_for('static', filename='uploads/' ~ post['photo_filename']) }}" alt="Фото" class="post-photo-big" />
+    {% if post['location'] %}
+      <div>Место съёмки: {{ post['location'] }}</div>
+    {% endif %}
+    {% if post['shoot_time'] %}
+      <div>Время съёмки: {{ post['shoot_time'] }}</div>
+    {% endif %}
+  {% else %}
+    <p>{{ post['text'] }}</p>
+  {% endif %}
+  <div class="post-likes">
+    <a href="{{ url_for('like', post_id=post['id']) }}">👍 {{ post['likes'] }}</a>
+    <a href="{{ url_for('dislike', post_id=post['id']) }}">👎 {{ post['dislikes'] }}</a>
+  </div>
+</div>
+{% endblock %}

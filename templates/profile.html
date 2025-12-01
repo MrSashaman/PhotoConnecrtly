@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Профиль: {{ profile_user['username'] }}</h2>
+{% if posts %}
+  <div class="posts-list">
+  {% for post in posts %}
+    <div class="post-card">
+      {% if post['type'] == 'photo' %}
+        <a href="{{ url_for('post_view', post_id=post['id']) }}">
+          <img src="{{ url_for('static', filename='uploads/' ~ post['photo_filename']) }}" alt="Фото" class="post-photo" />
+        </a>
+        {% if post['location'] %}
+          <div>Место съёмки: {{ post['location'] }}</div>
+        {% endif %}
+        {% if post['shoot_time'] %}
+          <div>Время съёмки: {{ post['shoot_time'] }}</div>
+        {% endif %}
+      {% else %}
+        <a href="{{ url_for('post_view', post_id=post['id']) }}"><p>{{ post['text'] }}</p></a>
+      {% endif %}
+      <div class="post-likes">
+        👍 {{ post['likes'] }} 👎 {{ post['dislikes'] }}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% else %}
+  <p>Постов нет.</p>
+{% endif %}
+{% endblock %}
